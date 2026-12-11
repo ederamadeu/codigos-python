@@ -63,21 +63,34 @@ def mostrar_jogadores(jogadores):
             print(f"{carta[0]}{carta[1]}", end=' ')
         print()
 
+def ler_inteiro(msg):
+    while True:
+        try:
+            valor = int(input(msg))
+            if valor > 0:
+                return valor
+            print("Digite um número maior que zero.")
+        except ValueError:
+            print("Valor inválido. Digite um número inteiro.")
 
-msg = "Bem-vindo ao jogo de cartas!\n"
-msg += "Digite o número de jogadores: "
-num_jogadores = int(input(msg))
+def ler_sim_nao(msg):
+    while True:
+        resposta = input(msg).strip().lower()
+        if resposta in ('s', 'n'):
+            return resposta == 's'
+        print("Resposta inválida. Digite 's' ou 'n'.")
+
+
+print("Bem-vindo ao jogo de cartas!")
+num_jogadores = ler_inteiro("Digite o número de jogadores: ")
 print("Informe o nome dos jogadores:")
 jogadores = []
 for i in range(num_jogadores):
-    nome = input(f"Jogador {i + 1}: ")
+    nome = input(f"Jogador {i + 1}: ").strip() or f"Jogador {i + 1}"
     jogadores.append({'nome': nome, 'mao': []})
-msg = "Informe a quantidade de baralhos a serem usados: "
-num_baralhos = int(input(msg))
-msg = "Deseja incluir coringas? (s/n): "
-incluir_coringas = input(msg).lower() == 's'
-msg = "Informe a quantidade de cartas a serem distribuídas para cada jogador: "
-num_cartas_por_jogador = int(input(msg))
+num_baralhos = ler_inteiro("Informe a quantidade de baralhos a serem usados: ")
+incluir_coringas = ler_sim_nao("Deseja incluir coringas? (s/n): ")
+num_cartas_por_jogador = ler_inteiro("Informe a quantidade de cartas a serem distribuídas para cada jogador: ")
 
 baralho = gerar_baralho(num_baralhos, incluir_coringas)
 mostrar_baralho(baralho)

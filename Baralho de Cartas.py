@@ -32,9 +32,8 @@ def gerar_baralho(num_baralhos, incluir_coringas=False, embaralhar=True):
         for naipe in naipes:
             for carta in cartas:
                 baralho.append((carta, naipe))
-
-    if incluir_coringas:
-        baralho.extend([('Coringa1', ''), ('Coringa2', '')])
+        if incluir_coringas:
+            baralho.extend([('Coringa', ''), ('Coringa', '')])
 
     if embaralhar:
         random.shuffle(baralho)
@@ -48,8 +47,14 @@ def mostrar_baralho(baralho):
     print()
 
 def dar_as_cartas(baralho, jogadores, num_cartas_por_jogador):
+    total_necessario = len(jogadores) * num_cartas_por_jogador
+    if total_necessario > len(baralho):
+        print(f"\nNão há cartas suficientes: são necessárias {total_necessario}, "
+              f"mas o baralho tem apenas {len(baralho)}.")
+        return False
     for jogador in jogadores:
-        jogador['mao'] = [baralho.pop() for _ in range(num_cartas_por_jogador)] 
+        jogador['mao'] = [baralho.pop() for _ in range(num_cartas_por_jogador)]
+    return True
 
 def mostrar_jogadores(jogadores):
     for jogador in jogadores:
@@ -62,7 +67,7 @@ def mostrar_jogadores(jogadores):
 msg = "Bem-vindo ao jogo de cartas!\n"
 msg += "Digite o número de jogadores: "
 num_jogadores = int(input(msg))
-msg = "Informe o nome dos jogadores:\n"
+print("Informe o nome dos jogadores:")
 jogadores = []
 for i in range(num_jogadores):
     nome = input(f"Jogador {i + 1}: ")
@@ -76,6 +81,6 @@ num_cartas_por_jogador = int(input(msg))
 
 baralho = gerar_baralho(num_baralhos, incluir_coringas)
 mostrar_baralho(baralho)
-dar_as_cartas(baralho, jogadores, num_cartas_por_jogador)
-mostrar_jogadores(jogadores)
-mostrar_baralho(baralho)
+if dar_as_cartas(baralho, jogadores, num_cartas_por_jogador):
+    mostrar_baralho(baralho)
+    mostrar_jogadores(jogadores)
